@@ -80,11 +80,8 @@ class DocumentQABot:
         )
         
         # Initialize the language model for generating answers
-        # Using GPT-3.5-turbo with low temperature for consistent, factual responses
         self.llm = ChatOpenAI(
-            model="gpt-3.5-turbo",     # Fast and cost-effective model
-            temperature=0.1,           # Low temperature = more deterministic responses
-            max_tokens=512,            # Limit response length to control costs
+            model=os.getenv("OPENAI_CHAT_MODEL", "gpt-5.6-terra"),
             openai_api_key=api_key     # Explicitly pass the API key
         )
     
@@ -241,7 +238,7 @@ class DocumentQABot:
             # 3. Creates a prompt with question + retrieved context
             # 4. Sends to LLM for answer generation
             # 5. Returns structured response with sources
-            response = self.qa_chain({"query": question})
+            response = self.qa_chain.invoke({"query": question})
             return response
         except Exception as e:
             # Handle API errors, timeout issues, or malformed responses
