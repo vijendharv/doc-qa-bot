@@ -2,6 +2,56 @@
 
 A lightweight Question Answering (QA) system that lets you upload a PDF and ask questions about its content — built using **LangChain** and **OpenAI** for retrieval-augmented generation (RAG), with a simple **Streamlit** frontend.
 
+## Run locally
+
+Use Python 3.12 (the version tested here) and an OpenAI API key with access to the embedding and chat models. You can start the interface without a key. Processing a PDF and asking questions use the OpenAI API and may incur charges.
+
+### First-time setup
+
+If you already have the project, open a terminal in the folder containing `app.py`. If you also have a working `venv`, skip to [Start the app](#start-the-app). Otherwise, clone the repository if needed.
+
+```bash
+git clone https://github.com/vijendharv/doc-qa-bot.git
+cd doc-qa-bot
+```
+
+Create a virtual environment to keep this project's dependencies separate from your other Python projects. Choose the commands for your system.
+
+**macOS or Linux** (with Python 3.12 available as `python3`)
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3.12 -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+### Start the app
+
+From the project folder, activate the environment in each new terminal with `source venv/bin/activate` on macOS or Linux, or `.\venv\Scripts\Activate.ps1` in Windows PowerShell. If you just completed setup, it is already active.
+
+```bash
+python -m streamlit run app.py --server.address localhost
+```
+
+Open [http://localhost:8501](http://localhost:8501) or the URL printed in the terminal. Leave the terminal running while you use the app.
+
+1. Enter your **OpenAI API Key** in the sidebar. Keep it out of source files and Git.
+2. Choose a PDF with selectable text. Processing sends the extracted text to OpenAI.
+3. Click **Process Document** and wait for processing to finish.
+4. Type a question in the chat box, then expand **Sources** to review the retrieved passages.
+
+### Stop and restart
+
+Press **Ctrl+C** in the terminal to stop Streamlit. Run `deactivate` to leave the virtual environment. Next time, repeat [Start the app](#start-the-app). The environment retains the installed packages, but a new session requires you to process the PDF again.
+
 ## Architecture
 
 ![Two parallel flows show how a PDF becomes a local FAISS index and how each question uses that index to retrieve passages for OpenAI.](docs/architecture.svg)
