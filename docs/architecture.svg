@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 820" width="960" height="820" role="img" aria-labelledby="title desc">
+  <title id="title">Ask Your PDF — retrieval-augmented generation</title>
+  <desc id="desc">Read down each column. The left flow builds a local FAISS index from PDF text using OpenAI embeddings. The right flow searches that index with an embedded question, sends the question and up to three passages to OpenAI, and displays the answer with local excerpts.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#47647a" d="M0 0 8 4 0 8Z"/></marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#14324a;text-anchor:middle}
+      .heading {font-size:23px;font-weight:bold}
+      .label {font-size:19px;font-weight:bold}
+      .detail {font-size:16px;fill:#395569}
+      .local {fill:#e4f5f1;stroke:#58a99c}
+      .api {fill:#f1ebff;stroke:#9873d5;stroke-dasharray:6 3}
+      .flow {fill:none;stroke:#47647a;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+    <rect id="box" width="368" height="78" rx="12"/>
+  </defs>
+  <rect width="960" height="820" rx="20" fill="#f6f9fc"/>
+  <rect width="960" height="78" rx="18" fill="#14324a"/>
+  <text x="480" y="33" class="heading" style="fill:white">Ask Your PDF</text>
+  <text x="480" y="58" class="detail" style="fill:#d2e6f4">Streamlit interface · LangChain orchestration</text>
+  <text x="234" y="123" class="heading">1. Process a PDF</text>
+  <text x="726" y="123" class="heading">2. Ask a question</text>
+  <g transform="translate(50 146)">
+    <use href="#box" class="local"/>
+    <text x="184" y="32" class="label">Upload PDF</text>
+    <text x="184" y="57" class="detail">Streamlit · Process Document</text>
+    <path class="flow" d="M184 78v32"/>
+    <use href="#box" y="114" class="local"/>
+    <text x="184" y="146" class="label">Extract page text</text>
+    <text x="184" y="171" class="detail">PyPDFLoader</text>
+    <path class="flow" d="M184 192v32"/>
+    <use href="#box" y="228" class="local"/>
+    <text x="184" y="260" class="label">Split into overlapping chunks</text>
+    <text x="184" y="285" class="detail">1,000 characters · 200 overlap target</text>
+    <path class="flow" d="M184 306v32"/>
+    <use href="#box" y="342" class="api"/>
+    <text x="184" y="374" class="label">Embed document chunks</text>
+    <text x="184" y="399" class="detail">OpenAI · text-embedding-3-small</text>
+    <path class="flow" d="M184 420v32"/>
+    <use href="#box" y="456" class="local"/>
+    <text x="184" y="488" class="label">Build FAISS index</text>
+    <text x="184" y="513" class="detail">Vectors and text in session memory</text>
+  </g>
+  <path class="flow" d="M418 641H480V413H538"/>
+  <text transform="translate(470 527) rotate(-90)" class="detail">Reuse index</text>
+  <g transform="translate(542 146)">
+    <use href="#box" class="local"/>
+    <text x="184" y="32" class="label">Enter a question</text>
+    <text x="184" y="57" class="detail">Streamlit chat input</text>
+    <path class="flow" d="M184 78v32"/>
+    <use href="#box" y="114" class="api"/>
+    <text x="184" y="146" class="label">Embed the question</text>
+    <text x="184" y="171" class="detail">OpenAI · text-embedding-3-small</text>
+    <path class="flow" d="M184 192v32"/>
+    <use href="#box" y="228" class="local"/>
+    <text x="184" y="260" class="label">Search FAISS</text>
+    <text x="184" y="285" class="detail">Retrieve up to 3 similar chunks</text>
+    <path class="flow" d="M184 306v32"/>
+    <use href="#box" y="342" class="api"/>
+    <text x="184" y="374" class="label">Generate an answer</text>
+    <text x="184" y="399" class="detail">OpenAI GPT · question + retrieved text</text>
+    <path class="flow" d="M184 420v32"/>
+    <use href="#box" y="456" class="local"/>
+    <text x="184" y="488" class="label">Display answer and sources</text>
+    <text x="184" y="513" class="detail">Streamlit · expandable excerpts</text>
+  </g>
+  <path class="flow" d="M542 435h-28v206h24"/>
+  <text transform="translate(535 527) rotate(-90)" class="detail">Sources</text>
+  <path d="M50 721H910" stroke="#c6d6e2"/>
+  <rect x="270" y="755" width="34" height="20" rx="5" class="local"/>
+  <text x="389" y="771" class="detail">Local processing</text>
+  <rect x="520" y="755" width="34" height="20" rx="5" class="api"/>
+  <text x="640" y="771" class="detail">OpenAI API call</text>
+</svg>
